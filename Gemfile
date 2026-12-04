@@ -3,8 +3,8 @@ source 'https://rubygems.org'
 ruby file: '.ruby-version'
 
 # Framework
-gem 'puma', '~> 6.6'
-gem 'rails', '~> 8.0.0'
+gem 'puma', '~> 8.1'
+gem 'rails', '~> 8.1.4'
 
 # Assets
 gem 'importmap-rails'
