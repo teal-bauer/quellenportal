@@ -2,6 +2,9 @@ ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
 require 'rails/test_help'
 require 'minitest/mock'
+
+# Integration tests authenticate against an ephemeral password, never a deployment credential.
+Rails.application.credentials[:admin] = { username: 'admin', password: SecureRandom.hex } if Rails.env.test?
 Dir[File.expand_path('support/**/*.rb', __dir__)].each { |f| require f }
 
 module ActiveSupport
